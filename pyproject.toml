@@ -1,0 +1,82 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "201miles-agent-bridge"
+version = "1.0.2"
+description = "Standalone partner-runtime layer — extracted from BACH, userneutral"
+readme = "README.md"
+license = "MIT"
+authors = [
+    {name = "Lukas Geiger", email = "lukisch@users.noreply.github.com"}
+]
+keywords = [
+    "agents",
+    "multi-agent",
+    "orchestration",
+    "partner-runtime",
+    "delegation",
+    "ai-coordination",
+    "zero-dependency",
+    "privacy-first",
+    "token-governance",
+    "complexity-scoring",
+    "local-first",
+    "zero-egress",
+    "sqlite",
+    "claude",
+    "gemini",
+    "ollama",
+    "cli",
+    "open201miles",
+    "open201miles",
+    "ai-agents"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+requires-python = ">=3.10"
+dependencies = []   # stdlib only
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4", "pytest-cov", "ruff>=0.1.0"]
+
+[project.scripts]
+201miles-bridge = "miles201_agent_bridge._cli:main"
+
+[project.urls]
+Homepage = "https://github.com/open201miles/201miles-agent-bridge"
+Documentation = "https://github.com/open201miles/201miles-agent-bridge#readme"
+"German Documentation" = "https://github.com/open201miles/201miles-agent-bridge/blob/main/README_de.md"
+"LLM Context Index" = "https://github.com/open201miles/201miles-agent-bridge/blob/main/llms.txt"
+"Third-Party Licenses" = "https://github.com/open201miles/201miles-agent-bridge/blob/main/THIRD_PARTY_LICENSES.md"
+Security = "https://github.com/open201miles/201miles-agent-bridge/blob/main/SECURITY.md"
+Notice = "https://github.com/open201miles/201miles-agent-bridge/blob/main/NOTICE"
+Changelog = "https://github.com/open201miles/201miles-agent-bridge/blob/main/CHANGELOG.md"
+Issues = "https://github.com/open201miles/201miles-agent-bridge/issues"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -v"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501"]
+
+[tool.setuptools.packages.find]
+include = ["miles201_agent_bridge*"]
+exclude = ["partners*"]

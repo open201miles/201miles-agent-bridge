@@ -1,0 +1,67 @@
+# 201miles-agent-bridge
+
+> Standalone, zero-dependency partner-runtime layer for orchestrating heterogeneous AI agents (Gemini, Claude, GPT, Ollama, Human).
+
+- **Canonical Repository:** https://github.com/open201miles/201miles-agent-bridge
+- **Organization:** open201miles (https://github.com/open201miles)
+- **Umbrella:** open201miles (https://github.com/open201miles)
+- **Version:** 1.0.2
+- **License:** MIT (Permissive, Zero-Copyleft)
+- **Python Compatibility:** >= 3.10
+- **External Dependencies:** 0 (Python Standard Library only)
+- **Primary CLI:** `201miles-bridge`
+
+---
+
+## Architecture & Design Principles
+
+`201miles-agent-bridge` extracts the partner orchestration and task delegation capabilities from BACH into an independent, user-neutral, stdlib-only library.
+
+1. **Injected Configuration (`BridgeConfig`):** No component resolves global or hardcoded home directory paths. All paths are injected into components.
+2. **Local-First & Zero Egress:** Runs fully locally. Uses local SQLite (`bridge.db`) and atomic JSON file swapping.
+3. **Token Zone Privacy Governance:**
+   - `ZONE_1`: Public / Cloud (all online partners eligible).
+   - `ZONE_2`: Low-Cost (filtered by cost_tier free/low).
+   - `ZONE_3`: Local-Only / Zero-Egress (Ollama on-prem only).
+   - `ZONE_4`: Sensitive / Human-Only (no AI agent dispatch).
+4. **Complexity Scoring (`ComplexityScorer`):** Keyword and heuristic complexity evaluation (0–100) recommending appropriate model tiers (Haiku / Sonnet / Opus) and matching partners without making external LLM calls.
+5. **Preview-First Config Management (`PartnerConfigManager`):** Safely injects and removes bridge blocks in Claude, Gemini, and Ollama configuration files with preview mode and automatic backups.
+
+---
+
+## Core Modules & API
+
+| Module | Core Classes | Functionality |
+|---|---|---|
+| `miles201_agent_bridge.config` | `BridgeConfig` | Path configuration container (`data_dir`, SQLite db, outbox, workspaces) |
+| `miles201_agent_bridge.models` | `PartnerInfo`, `PartnerStatus`, `TokenZone`, `DelegationResult` | Shared dataclasses, enums, and structured results |
+| `miles201_agent_bridge.registry` | `PartnerRegistry` | SQLite CRUD for partner agents, active partner listing, success rate tracking |
+| `miles201_agent_bridge.delegation` | `ComplexityScorer` | Task complexity scoring (0-100), model tier recommendation, partner matching |
+| `miles201_agent_bridge.communication` | `CommunicationExecutor` | Pattern-based routing, health checks, outbox fallback delivery |
+| `miles201_agent_bridge.protocol` | `InteractionProtocol`, `JsonFileBackend` | Handshake, DNA tracking, collision-resistant message storage |
+| `miles201_agent_bridge.config_adapter` | `PartnerConfigManager` | Safe registration for Claude, Gemini, Ollama configuration files |
+| `miles201_agent_bridge._cli` | `main` | CLI interface exposing `status`, `delegate`, `health`, `partners`, `config` |
+
+---
+
+## CLI Reference
+
+- `201miles-bridge status`: Print bridge status, SQLite path, and registered partners.
+- `201miles-bridge delegate "<task>" [--zone 1|2|3|4]`: Run complexity scoring and partner delegation.
+- `201miles-bridge partners list`: List all registered partner agents.
+- `201miles-bridge partners add <name> --cost-tier <tier> --status <status>`: Register a new partner.
+- `201miles-bridge health <partner>`: Execute health probe against partner endpoint.
+- `201miles-bridge config status`: Show status of partner configuration integrations.
+- `201miles-bridge config register <partner> [--preview]`: Preview or apply partner config registration.
+- `201miles-bridge config deregister <partner> [--preview]`: Preview or remove bridge configuration block.
+
+---
+
+## Key Documents & References
+
+- [English Documentation](README.md): Comprehensive guide, architecture flowchart, and sequence diagram.
+- [German Documentation](README_de.md): Vollständige deutschsprachige Dokumentation und Ablaufdiagramme.
+- [Security Policy](SECURITY.md): Four-tier token zone invariants, path traversal protection, and 48-hour response SLA.
+- [Attribution Notice](NOTICE): Canonical copyright and organization attribution.
+- [Third-Party Licenses](THIRD_PARTY_LICENSES.md): Dependency audit confirming zero runtime dependencies.
+- [Release Gate](RELEASE_GATE.md): Authoritative staging and readiness status.

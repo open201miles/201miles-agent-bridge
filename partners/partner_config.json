@@ -1,0 +1,11 @@
+{
+  "_comment": "Vorlage — kopiere diesen Ordner pro Partner und passe die Felder an.",
+  "name": "<partner-name>",
+  "partner_type": "ai_agent",
+  "api_endpoint": "",
+  "capabilities": "",
+  "cost_tier": "medium",
+  "token_zone": 1,
+  "priority": 50,
+  "status": "unknown"
+}

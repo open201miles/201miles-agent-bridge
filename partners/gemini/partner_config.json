@@ -1,0 +1,10 @@
+{
+  "name": "gemini",
+  "partner_type": "ai_agent",
+  "api_endpoint": "",
+  "capabilities": "research,web-search,science,summarise",
+  "cost_tier": "free",
+  "token_zone": 2,
+  "priority": 75,
+  "status": "unknown"
+}

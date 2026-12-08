@@ -1,0 +1,41 @@
+{
+  "schema": "201miles.module.v1",
+  "name": "201miles-agent-bridge",
+  "display_name": "201miles Agent Bridge",
+  "version": "1.0.2",
+  "kind": "runtime-module",
+  "license": "MIT",
+  "description": "Standalone, zero-dependency multi-model partner-agent bridge runtime, SQLite registry, Token Zone governance and CLI.",
+  "capabilities": [
+    "partner-registry",
+    "pattern-routing",
+    "health-check",
+    "interaction-protocol",
+    "config-adapter",
+    "complexity-scoring"
+  ],
+  "entrypoints": {
+    "python": "miles201_agent_bridge",
+    "cli": "201miles-bridge"
+  },
+  "storage": {
+    "type": "sqlite+json",
+    "default_dir": "~/.201miles-agent-bridge/",
+    "env_override": "MILES201_BRIDGE_DATA_DIR",
+    "files": [
+      "bridge.db",
+      "lessons.json",
+      "facts.json",
+      "identity.json"
+    ]
+  },
+  "boundaries": {
+    "no_hardcoded_paths": true,
+    "zero_external_dependencies": true,
+    "userneutral": true
+  },
+  "source_of_truth": {
+    "type": "git-repository",
+    "repository": "https://github.com/open201miles/201miles-agent-bridge"
+  }
+}
