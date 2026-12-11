@@ -1,0 +1,60 @@
+{
+  "schema": "ellmos.module.v2",
+  "id": "201miles-agent-bridge",
+  "display_name": "201miles Agent Bridge",
+  "version": "1.0.2",
+  "category": "orchestration",
+  "kind": "runtime",
+  "status": "staging",
+  "visibility": "public-candidate",
+  "description": "Standalone Python runtime for partner-agent registry, message routing, interaction and delegation.",
+  "package": "201miles-agent-bridge",
+  "entrypoints": {
+    "python": "miles201_agent_bridge",
+    "cli": "201miles-bridge"
+  },
+  "provides": [
+    "partner-registry",
+    "pattern-routing",
+    "health-check",
+    "interaction-protocol",
+    "config-adapter",
+    "complexity-scoring"
+  ],
+  "requires": [],
+  "optional": [],
+  "conflicts": [],
+  "surfaces": [
+    "library",
+    "cli"
+  ],
+  "docs": {
+    "entry": "README.md",
+    "readme": "README.md",
+    "doc_de": "README_de.md",
+    "skill_entry": "SKILL.md",
+    "languages": [
+      "en",
+      "de"
+    ]
+  },
+  "state": {
+    "ownership": "module",
+    "location": "user-home"
+  },
+  "boundaries": {
+    "network": "listed",
+    "data": "user-local",
+    "platforms": [
+      "windows",
+      "macos",
+      "linux"
+    ]
+  },
+  "source_of_truth": {
+    "type": "git-repository",
+    "path": ".",
+    "repository": "https://github.com/open201miles/201miles-agent-bridge"
+  },
+  "adapters": []
+}
