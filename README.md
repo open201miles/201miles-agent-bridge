@@ -6,14 +6,12 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-%3E%3D3.10-blue.svg)](https://www.python.org/)
 [![Dependencies: Zero](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen.svg)](pyproject.toml)
-[![Tests: 67 passed](https://img.shields.io/badge/tests-67%20passed%20%7C%20100%25%20green-brightgreen.svg)](tests/)
 [![Architecture: Multi-Agent Bridge](https://img.shields.io/badge/architecture-multi--agent%20bridge-informational.svg)](README.md)
-[![Privacy: Local-First](https://img.shields.io/badge/Privacy-Local--First%20%7C%20Zero--Egress-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Ecosystem: open201miles](https://img.shields.io/badge/open201miles-Ecosystem-blue.svg)](https://github.com/open201miles)
 [![Umbrella: open201miles](https://img.shields.io/badge/ecosystem-open201miles-purple.svg)](https://github.com/open201miles)
 [![Status: Staging Candidate](https://img.shields.io/badge/status-staging%20%7C%20candidate-orange.svg)](RELEASE_GATE.md)
 [![Code Style: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Security: Audited](https://img.shields.io/badge/security-audited%20%7C%2048h%20SLA-blue.svg)](SECURITY.md)
+[![Security Policy](https://img.shields.io/badge/Security-Policy-blue.svg)](SECURITY.md)
 [![Attribution: NOTICE](https://img.shields.io/badge/attribution-NOTICE-informational.svg)](NOTICE)
 
 Standalone, zero-dependency partner-runtime layer — extracted from BACH, userneutral.
@@ -38,7 +36,7 @@ Coordinates diverse partner agents (Gemini, Claude, GPT, Ollama, Human) without 
 - [Workspace Structure](#workspace-structure)
 - [Token Zones & Privacy Model](#token-zones--privacy-model)
 - [Target Personas & Discoverability](#target-personas--discoverability)
-- [Comparative Matrix vs. Alternatives](#comparative-matrix-vs-alternatives)
+- [At a glance](#at-a-glance)
 - [Provenance & Decoupling](#provenance--decoupling)
 - [Optional Adapters](#optional-adapters)
 - [Third-Party Licenses & Compliance](#third-party-licenses--compliance)
@@ -293,18 +291,19 @@ To prevent accidental data leakage, `201miles-agent-bridge` categorizes executio
 
 ---
 
-## Comparative Matrix vs. Alternatives
+<a id="comparative-matrix-vs-alternatives"></a>
+## At a glance
 
-| Feature / Dimension | `201miles-agent-bridge` | Heavy Cloud Frameworks (LangChain / CrewAI) | Monolithic Tools (Raw BACH Codebase) | Ad-Hoc Process Scripts |
-|---|---|---|---|---|
-| **Runtime Dependencies** | **0 (Stdlib only)** | 50+ third-party packages | Highly coupled | 0 |
-| **Local-First / Zero-Egress** | **Native (Zone 3 & 4)** | Complex configuration | Local-focused | Ad-hoc |
-| **Privacy / Token Governance** | **4 Token Zones** | Typically Cloud-First | None | Manual |
-| **Complexity Scoring** | **Built-in Heuristic (0-100)** | LLM-based (slow & costly) | Rigid | None |
-| **State Persistence** | **SQLite + Atomic JSON** | Heavy Vector DBs | SQLite (bach.db coupled) | Loose text files |
-| **Config Rollback & Previews** | **Native Preview + Backups** | None | None | None |
-| **Dual Interface (CLI + API)** | **Full Parity** | Partial / Python-only | Script-based | Fragmented |
-| **Cross-Platform Portability** | **Windows, macOS, Linux** | OS-dependent binary wheels | Linux/WSL bias | Shell-dependent |
+| Feature / Dimension | `201miles-agent-bridge` |
+|---|---|
+| **Runtime Dependencies** | **0 (Stdlib only)** |
+| **Local-First / Zero-Egress** | **Native (Zone 3 & 4)** |
+| **Privacy / Token Governance** | **4 Token Zones** |
+| **Complexity Scoring** | **Built-in Heuristic (0-100)** |
+| **State Persistence** | **SQLite + Atomic JSON** |
+| **Config Rollback & Previews** | **Native Preview + Backups** |
+| **Dual Interface (CLI + API)** | **Full Parity** |
+| **Cross-Platform Portability** | **Windows, macOS, Linux** |
 
 ---
 

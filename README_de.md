@@ -6,14 +6,12 @@
 [![Lizenz: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-%3E%3D3.10-blue.svg)](https://www.python.org/)
 [![Abhängigkeiten: Null](https://img.shields.io/badge/dependencies-zero%20(stdlib%20only)-brightgreen.svg)](pyproject.toml)
-[![Tests: 67 bestanden](https://img.shields.io/badge/tests-67%20passed%20%7C%20100%25%20green-brightgreen.svg)](tests/)
 [![Architektur: Multi-Agenten Bridge](https://img.shields.io/badge/architecture-multi--agent%20bridge-informational.svg)](README_de.md)
-[![Datenschutz: Local-First](https://img.shields.io/badge/Privacy-Local--First%20%7C%20Zero--Egress-success.svg)](THIRD_PARTY_LICENSES.md)
 [![Ökosystem: open201miles](https://img.shields.io/badge/open201miles-Ecosystem-blue.svg)](https://github.com/open201miles)
 [![Dachorganisation: open201miles](https://img.shields.io/badge/ecosystem-open201miles-purple.svg)](https://github.com/open201miles)
 [![Status: Staging Kandidat](https://img.shields.io/badge/status-staging%20%7C%20candidate-orange.svg)](RELEASE_GATE.md)
 [![Code-Stil: Ruff](https://img.shields.io/badge/code%20style-ruff-000000.svg)](https://github.com/astral-sh/ruff)
-[![Sicherheit: Auditiert](https://img.shields.io/badge/security-audited%20%7C%2048h%20SLA-blue.svg)](SECURITY.md)
+[![Security Policy](https://img.shields.io/badge/Security-Policy-blue.svg)](SECURITY.md)
 [![Attribution: NOTICE](https://img.shields.io/badge/attribution-NOTICE-informational.svg)](NOTICE)
 
 Eigenständige, abhängigkeitsfreie Partner-Laufzeitschicht — aus BACH extrahiert und nutzerneutral aufgebaut.
@@ -38,7 +36,7 @@ Verwaltet und koordiniert unterschiedliche Partneragenten (Gemini, Claude, GPT, 
 - [Workspace-Struktur](#workspace-struktur)
 - [Token-Zonen & Datenschutzmodell](#token-zonen--datenschutzmodell)
 - [Zielgruppen & Auffindbarkeit](#zielgruppen--auffindbarkeit)
-- [Vergleichsmatrix gegenüber Alternativen](#vergleichsmatrix-gegen%C3%BCber-alternativen)
+- [Eigenschaften im Überblick](#vergleichsmatrix-gegen%C3%BCber-alternativen)
 - [Herkunft & Entkopplung](#herkunft--entkopplung)
 - [Optionale Adapter](#optionale-adapter)
 - [Drittanbieter-Lizenzen & Compliance](#drittanbieter-lizenzen--compliance)
@@ -293,18 +291,18 @@ Zur Vermeidung von Datenlecks unterteilt `201miles-agent-bridge` Anfragen in vie
 
 ---
 
-## Vergleichsmatrix gegenüber Alternativen
+## Eigenschaften im Überblick
 
-| Funktion / Dimension | `201miles-agent-bridge` | Schwere Cloud-Frameworks (LangChain / CrewAI) | Monolithische Tools (BACH-Altkern) | Ad-Hoc Skripte & Shell-Tools |
-|---|---|---|---|---|
-| **Laufzeit-Abhängigkeiten** | **0 (Nur Stdlib)** | 50+ Drittanbieter-Pakete | Stark gekoppelt | 0 |
-| **Local-First / Zero-Egress** | **Nativ (Zone 3 & 4)** | Kompliziert konfigurierbar | Lokal orientiert | Ad-hoc |
-| **Datenschutz & Token-Zonen** | **4 Token-Zonen** | Typischerweise Cloud-First | Keine | Manuell |
-| **Komplexitätsbewertung** | **Integrierte Heuristik (0-100)** | LLM-basiert (langsam & teuer) | Starr | Keine |
-| **Zustandspersistierung** | **SQLite + Atomares JSON** | Schwere Vektordatenbanken | SQLite (fest an bach.db) | Lose Textdateien |
-| **Konfig-Vorschau & Backups** | **Native Vorschau + Backups** | Keine | Keine | Keine |
-| **Duale Schnittstelle (CLI + API)** | **Volle Parität** | Teilweise / Nur Python | Skriptbasiert | Fragmentiert |
-| **Plattformunabhängigkeit** | **Windows, macOS, Linux** | Binäre OS-Wheels nötig | Linux/WSL-Fokus | Shell-spezifisch |
+| Funktion / Dimension | `201miles-agent-bridge` |
+|---|---|
+| **Laufzeit-Abhängigkeiten** | **0 (Nur Stdlib)** |
+| **Local-First / Zero-Egress** | **Nativ (Zone 3 & 4)** |
+| **Datenschutz & Token-Zonen** | **4 Token-Zonen** |
+| **Komplexitätsbewertung** | **Integrierte Heuristik (0-100)** |
+| **Zustandspersistierung** | **SQLite + Atomares JSON** |
+| **Konfig-Vorschau & Backups** | **Native Vorschau + Backups** |
+| **Duale Schnittstelle (CLI + API)** | **Volle Parität** |
+| **Plattformunabhängigkeit** | **Windows, macOS, Linux** |
 
 ---
 

@@ -1,5 +1,9 @@
 # Security Policy / Sicherheitsrichtlinie
 
+> **Response times:** This is a small open-source project. All response times named in this repository are goals, not commitments.
+>
+> **Antwortzeiten:** Dies ist ein kleines Open-Source-Projekt. Alle in diesem Repository genannten Antwortzeiten sind Ziele, keine Zusagen.
+
 ## English
 
 ### Execution Safety, Local-First Isolation, and Privacy Invariants
@@ -27,7 +31,7 @@
 
 If you discover a security vulnerability, token leakage risk, path traversal bug, or redaction flaw, please report it privately to the maintainers rather than opening a public issue:
 
-- **Primary Maintainer**: [lukisch@users.noreply.github.com](mailto:lukisch@users.noreply.github.com)
+- **Primary Maintainer**: [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)
 - **GitHub Security Advisories**: [Open a Private Advisory](https://github.com/open201miles/201miles-agent-bridge/security/advisories/new)
 - **Response SLA**: Initial triage and acknowledgment within 48 hours.
 
@@ -60,6 +64,6 @@ If you discover a security vulnerability, token leakage risk, path traversal bug
 
 Wenn Sie eine Sicherheitslücke, Token-Exfiltration oder einen Traversal-Fehler feststellen, melden Sie diese bitte vertraulich an die Maintainer:
 
-- **Maintainer**: [lukisch@users.noreply.github.com](mailto:lukisch@users.noreply.github.com)
+- **Maintainer**: [kontakt@lukas-geiger-ai.de](mailto:kontakt@lukas-geiger-ai.de)
 - **GitHub Security Advisories**: [Privaten Sicherheitsbericht öffnen](https://github.com/open201miles/201miles-agent-bridge/security/advisories/new)
-- **Reaktionszeit (SLA)**: Erste Rückmeldung innerhalb von maximal 48 Stunden.
+- **Reaktionszeit (SLA)**: Erste Rückmeldung möglichst innerhalb von 48 Stunden.
