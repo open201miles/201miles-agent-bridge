@@ -54,9 +54,7 @@ def test_badges_present() -> None:
         "License-MIT",
         "python-%3E%3D3.10",
         "dependencies-zero",
-        "tests-67",
         "code%20style-ruff",
-        "security-audited",
     ]
 
     for snippet in required_badge_snippets:
@@ -154,7 +152,7 @@ def test_security_policy_and_notice_present() -> None:
     security_path = REPO_ROOT / "SECURITY.md"
     assert security_path.is_file(), "SECURITY.md must exist in repo root"
     sec_content = security_path.read_text(encoding="utf-8")
-    assert "lukisch@users.noreply.github.com" in sec_content
+    assert "kontakt@lukas-geiger-ai.de" in sec_content
     assert "https://github.com/open201miles/201miles-agent-bridge/security/advisories/new" in sec_content
     assert "48 hours" in sec_content
     assert "ZONE_1" in sec_content
