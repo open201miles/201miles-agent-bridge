@@ -28,6 +28,7 @@
     "library",
     "cli"
   ],
+  "languages": ["en", "de"],
   "docs": {
     "entry": "README.md",
     "readme": "README.md",
